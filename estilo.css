@@ -1,0 +1,587 @@
+/* === GERAL E CABEÇALHO === */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f6fa;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    padding-top: 80px; /* Espaço para o cabeçalho fixo */
+}
+
+.main-header {
+    background: #fff;
+    padding: 10px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    gap: 40px; /* Espaço entre o logo e a navegação */
+}
+
+.logo {
+    text-decoration: none;
+    color: #2c3e50;
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+.main-nav {
+    display: flex;
+    gap: 25px;
+}
+
+
+.main-nav a {
+    text-decoration: none;
+    color: #555;
+    font-weight: bold;
+    padding: 5px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: #2c3e50;
+    border-bottom-color: #3498db;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.8em;
+    color: #2c3e50;
+    flex-grow: 1; /* Faz o título ocupar o espaço restante */
+}
+
+.descricao {
+    text-align: center;
+    color: #777;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.resumos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.caixa {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    flex: 1; /* Ocupa espaço igual */
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-top: 4px solid transparent; /* Borda superior para cor */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Alinha o botão no final */
+}
+
+.caixa > div {
+    margin-bottom: 20px; /* Espaço entre o conteúdo e o botão */
+}
+.caixa:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.caixa h2 {
+    margin-bottom: 10px;
+    color: #555;
+    font-size: 1.2em;
+}
+
+.resumos .caixa p {
+    margin-bottom: 0;
+    font-size: 2.2em;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* Cores da borda superior dos cards */
+.caixa.clientes { border-top-color: #3498db; }
+.caixa.produtos { border-top-color: #27ae60; }
+.caixa.pedidos { border-top-color: #f39c12; }
+.caixa.fornecedores { border-top-color: #8e44ad; }
+
+/* Remove a margem inferior do botão dentro do card */
+.caixa .botao-card {
+    margin-bottom: 0;
+}
+
+/* Botão estilo Uiverse para Excluir */
+.noselect {
+    width: 150px;
+    height: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    background: #e62222; /* cor normal */
+    border: none;
+    border-radius: 5px;
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+    position: relative;
+    transition: 200ms, background 200ms;
+    text-decoration: none; /* remove underline do <a> */
+}
+
+.noselect span {
+    transition: 200ms;
+}
+
+.noselect .text {
+    transform: translateX(35px);
+    color: white;
+    font-weight: bold;
+}
+
+.noselect .icon {
+    position: absolute;
+    border-left: 1px solid #c41b1b;
+    transform: translateX(110px);
+    height: 40px;
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.noselect svg {
+    width: 15px;
+    fill: #eee;
+}
+
+.noselect:hover {
+    background: #ff3636;
+}
+
+.noselect:hover .text {
+    color: transparent;
+}
+
+.noselect:hover .icon {
+    width: 150px;
+    border-left: none;
+    transform: translateX(0);
+}
+
+/* clique: escurece */
+.noselect:active {
+    background: #cc1e1e;
+}
+
+.noselect:active .icon svg {
+    transform: scale(0.8);
+}
+
+.botao {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    border: none; /* Remove a borda/contorno padrão */
+    transition: background 0.2s ease;
+}
+
+/* Remove o contorno azul/preto que aparece ao clicar nos botões */
+.botao:focus {
+    outline: none;
+}
+
+/* Paleta de cores dos botões atualizada para tons mais suaves */
+.azul { background: #5D9CEC; } /* Azul mais suave */
+.azul:hover { background: #4A89DC; }
+
+.verde { background: #5CB85C; } /* Verde mais claro */
+.verde:hover { background: #4CAE4C; }
+
+.amarelo { background: #F0AD4E; } /* Amarelo/Laranja mais suave */
+.amarelo:hover { background: #EEA236; }
+
+.roxo { background: #967ADC; } /* Roxo/Lavanda */
+.roxo:hover { background: #8164D6; }
+
+.cinza-claro {
+    background-color: #f0f0f0;
+    color: #a7a7a7; /* Alterado para um cinza mais suave */
+}
+.cinza-claro:hover { background-color: #dcdcdc; }
+
+.botao-voltar {
+    text-decoration: none;
+    color: #3498db;
+    font-weight: bold;
+    transition: color 0.2s ease;
+}
+
+.botao-voltar:hover {
+    color: #2980b9;
+}
+
+.destaque {
+    background: #ecf0f1;
+    border-top-color: #7f8c8d;
+    margin-top: 40px;
+    padding: 20px;
+    flex: 1;
+    text-align: left;
+}
+
+.destaque ul, .financeiro ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.destaque li, .financeiro li {
+    padding: 8px 0;
+    border-bottom: 1px solid #dfe6e9;
+}
+
+.destaque li:last-child, .financeiro li:last-child {
+    border-bottom: none;
+}
+
+.dashboard-row {
+    display: flex;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.financeiro {
+    border-top-color: #16a085;
+    flex: 1;
+    text-align: left;
+}
+
+.financeiro .lucro strong {
+    color: #27ae60;
+}
+
+footer {
+    text-align: center;
+    margin-top: 50px;
+    color: #888;
+    font-size: 0.9em;
+}
+
+/* === ESTILO PARA PÁGINAS DE CADASTRO E LISTAGEM (CLIENTES, PRODUTOS, ETC.) === */
+
+/* Formulário de cadastro */
+.caixa.formulario {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.caixa.formulario h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    text-align: center;
+    font-size: 1.6em; /* Aumentado para dar mais destaque */
+}
+
+.formulario-clientes {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* ADICIONADO: Cria o espaço vertical entre as linhas do formulário */
+}
+
+.linha {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.campo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    font-weight: bold;
+    color: #555; /* Cor mais suave para o rótulo */
+    margin-bottom: 5px;
+    font-size: 0.9em;
+}
+
+.campo input,
+.campo select {
+    padding: 12px; /* Mais espaço interno */
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em; /* Tamanho de fonte padrão para legibilidade */
+    background-color: #fff;
+    transition: all 0.3s ease; /* Transição mais suave para todos os elementos */
+    -webkit-appearance: none; /* Remove estilo padrão do select no iOS */
+    -moz-appearance: none; /* Remove estilo padrão do select no Firefox */
+    appearance: none; /* Remove estilo padrão do select */
+}
+
+.campo select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px 12px;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: #3498db;
+    border-width: 2px;
+    outline: none;
+    background-color: #f8f9fa;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1); /* Sombra mais sutil */
+}
+
+/* Botão principal */
+.botao {
+    cursor: pointer;
+}
+
+.botao-principal {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1em;
+    margin-top: 10px; /* Espaçamento acima do botão */
+}
+
+/* Tabela de Clientes, Produtos e Pedidos */
+.caixa.tabela-clientes,
+.caixa.tabela-fornecedores,
+.caixa.tabela-produtos,
+.caixa.tabela-pedidos {
+    padding: 25px;
+    text-align: left;
+}
+
+.caixa.tabela-clientes h2,
+.caixa.tabela-fornecedores h2,
+.caixa.tabela-produtos h2,
+.caixa.tabela-pedidos h2 {
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.tabela-clientes table,
+.tabela-fornecedores table,
+.tabela-produtos table,
+.tabela-pedidos table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.tabela-clientes th, .tabela-clientes td,
+.tabela-fornecedores th, .tabela-fornecedores td,
+.tabela-produtos th, .tabela-produtos td,
+.tabela-pedidos th, .tabela-pedidos td {
+    border: 1px solid #ddd;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 0.95em;
+}
+
+.tabela-clientes th,
+.tabela-fornecedores th,
+.tabela-produtos th,
+.tabela-pedidos th {
+    background-color: #f8f9fa;
+    color: #2c3e50;
+}
+
+.tabela-clientes tr:nth-child(even),
+.tabela-fornecedores tr:nth-child(even),
+.tabela-produtos tr:nth-child(even),
+.tabela-pedidos tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Célula de Ações na Tabela */
+.tabela-clientes .acoes,
+.tabela-fornecedores .acoes,
+.tabela-produtos .acoes,
+.tabela-pedidos .acoes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tabela-clientes .acoes .botao,
+.tabela-fornecedores .acoes .botao,
+.tabela-produtos .acoes .botao,
+.tabela-pedidos .acoes .botao {
+    padding: 6px 12px; /* Padding menor para botões na tabela */
+    font-size: 0.9em;
+}
+
+/* Botões de ação */
+.botao.vermelho {
+    background: #e74c3c;
+}
+.botao.vermelho:hover {
+    background: #c0392b;
+}
+
+.botao.cinza {
+    background: #7f8c8d;
+}
+.botao.cinza:hover {
+    background: #707b7c;
+}
+
+/* Tabela de Estoque Baixo na Home */
+.tabela-estoque-baixo {
+    margin-top: 40px;
+    padding: 25px;
+    text-align: left;
+}
+
+.tabela-estoque-baixo h3 {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #c0392b;
+}
+
+.tabela-estoque-baixo h3 svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.tabela-estoque-baixo table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela-estoque-baixo th, .tabela-estoque-baixo td {
+    border: 1px solid #eee;
+    border-left: none;
+    border-right: none;
+    padding: 12px 15px;
+    text-align: left;
+}
+
+.tabela-estoque-baixo th {
+    background-color: #fcfcfc;
+    border-bottom-width: 2px;
+}
+
+.tabela-estoque-baixo tr:hover {
+    background-color: #f9f9f9;
+}
+
+.tabela-estoque-baixo .estoque-critico,
+.tabela-estoque-baixo .estoque-alerta {
+    text-align: center;
+}
+
+.tabela-estoque-baixo .estoque-critico strong {
+    background-color: #fbe9e7;
+    color: #c62828;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.9em;
+}
+
+.tabela-estoque-baixo .estoque-alerta strong {
+    background-color: #fff3e0; /* Tom de âmbar mais suave */
+    color: #ef6c00;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.9em;
+}
+
+.tabela-estoque-baixo .botao {
+    padding: 5px 12px;
+    font-size: 0.85em;
+}
+
+.tabela-footer-actions {
+    margin-bottom: 25px; /* Espaço entre o botão e a tabela */
+    text-align: center;
+}
+
+.tabela-footer-actions .botao {
+    width: 50%; /* Deixa o botão mais largo */
+    padding: 8px;
+}
+
+/* Estilo para a linha destacada */
+@keyframes highlight-fade {
+    from { background-color: #fff3cd; }
+    to { background-color: transparent; }
+}
+
+.highlight-row {
+    animation: highlight-fade 5s ease-out forwards;
+    /* Garante que o fundo não seja sobrescrito pela regra :nth-child(even) */
+    background-color: #fff3cd !important; 
+}
+
+/* Responsividade */
+@media (max-width: 700px) {
+    .linha {
+        flex-direction: column;
+    }
+    .campo input {
+        width: 100%;
+    }
+    .tabela-clientes table,
+    .tabela-fornecedores table,
+    .tabela-produtos table,
+    .tabela-pedidos table {
+        font-size: 0.85em;
+    }
+}
+
+/* Formulário de Ordenação */
+.form-ordenacao {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.form-ordenacao select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
